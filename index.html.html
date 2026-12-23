@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spezzziale Buffet | Descubra o Grau do Sabor - Itapipoca & Região</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-black: #0a0a0a;
+            --bg-dark: #141414;
+            --bg-card: #1b1b1b;
+            --gold-primary: #d4af37;
+            --gold-light: #f3e5ab;
+            --gold-dark: #aa8220;
+            --text-white: #f8f8f8;
+            --text-gray: #b5b5b5;
+            --whatsapp-green: #25D366;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-black);
+            color: var(--text-white);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .brand-font {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 1.5px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Cabeçalho */
+        header {
+            background-color: rgba(10, 10, 10, 0.95);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold-primary);
+            letter-spacing: 3px;
+        }
+
+        .logo-subtitle {
+            font-size: 0.65rem;
+            color: var(--text-gray);
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        nav ul li a {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-white);
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--gold-primary);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+            color: #000 !important;
+            padding: 12px 26px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            border-radius: 2px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-outline {
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-primary);
+            padding: 12px 26px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 2px;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--gold-primary);
+            color: #000;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(rgba(10, 10, 10, 0.82), rgba(10, 10, 10, 0.9)), 
+                        url('https://images.unsplash.com/photo-1555244162-803834f70033?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 20px 60px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+        }
+
+        .hero-box {
+            max-width: 850px;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            padding: 50px 30px;
+            position: relative;
+            background-color: rgba(10, 10, 10, 0.65);
+            backdrop-filter: blur(4px);
+        }
+
+        .hero-box::before {
+            content: '';
+            position: absolute;
+            top: 6px; left: 6px; right: 6px; bottom: 6px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            pointer-events: none;
+        }
+
+        .location-badge {
+            display: inline-block;
+            color: var(--gold-primary);
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            color: var(--text-white);
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .hero .slogan {
+            font-family: 'Cinzel', serif;
+            color: var(--gold-primary);
+            font-size: 1.25rem;
+            letter-spacing: 4px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            color: var(--text-gray);
+            font-size: 1.05rem;
+            max-width: 650px;
+            margin: 0 auto 35px;
+            font-weight: 300;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Faixa de Credibilidade / Prêmio */
+        .award-banner {
+            background-color: var(--bg-dark);
+            padding: 35px 5%;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            text-align: center;
+        }
+
+        .award-icon {
+            font-size: 2.5rem;
+            color: var(--gold-primary);
+        }
+
+        .award-text h3 {
+            color: var(--gold-primary);
+            font-size: 1.15rem;
+            margin-bottom: 4px;
+        }
+
+        .award-text p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        /* Seções Gerais */
+        section {
+            padding: 90px 8%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header span {
+            color: var(--gold-primary);
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .section-header h2 {
+            font-size: 2.3rem;
+            color: var(--text-white);
+            margin-bottom: 15px;
+        }
+
+        .divider {
+            width: 80px;
+            height: 2px;
+            background-color: var(--gold-primary);
+            margin: 0 auto;
+        }
+
+        /* Serviços */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .service-card:hover {
+            border-color: var(--gold-primary);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+        }
+
+        .service-icon {
+            font-size: 2.2rem;
+            color: var(--gold-primary);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--text-white);
+        }
+
+        .service-card p {
+            color: var(--text-gray);
+            font-size: 0.92rem;
+            margin-bottom: 25px;
+            font-weight: 300;
+        }
+
+        .service-link {
+            color: var(--gold-primary);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .service-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Diferenciais */
+        .differentials {
+            background-color: var(--bg-dark);
+            border-top: 1px solid rgba(212, 175, 55, 0.15);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .diff-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .diff-item i {
+            color: var(--gold-primary);
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .diff-item h4 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: var(--gold-light);
+        }
+
+        .diff-item p {
+            font-size: 0.88rem;
+            color: var(--text-gray);
+        }
+
+        /* Seção de Orçamento Personalizado */
+        .quote-section {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--bg-card);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            padding: 50px 40px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gold-primary);
+            margin-bottom: 8px;
+        }
+
+        .form-group input, 
+        .form-group select, 
+        .form-group textarea {
+            background-color: var(--bg-black);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 12px 15px;
+            color: var(--text-white);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .form-group input:focus, 
+        .form-group select:focus, 
+        .form-group textarea:focus {
+            border-color: var(--gold-primary);
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: #050505;
+            padding: 60px 8% 30px;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: var(--gold-primary);
+            letter-spacing: 3px;
+            margin-bottom: 5px;
+        }
+
+        .footer-slogan {
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            color: var(--text-gray);
+            text-transform: uppercase;
+            margin-bottom: 25px;
+        }
+
+        .footer-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+            font-size: 0.9rem;
+            color: var(--text-gray);
+        }
+
+        .footer-info a:hover {
+            color: var(--gold-primary);
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 20px;
+            font-size: 0.8rem;
+            color: #777;
+        }
+
+        /* Botão Flutuante WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: var(--whatsapp-green);
+            color: #fff;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            transition: transform 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .quote-section {
+                padding: 35px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cabeçalho -->
+    <header>
+        <a href="#" class="logo-container">
+            <span class="logo-title brand-font">SPEZZZIALE</span>
+            <span class="logo-subtitle">Buffet • Descubra o Grau do Sabor</span>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#servicos">Serviços</a></li>
+                <li><a href="#estrutura">Estrutura</a></li>
+                <li><a href="#orcamento">Orçamento</a></li>
+                <li>
+                    <a href="https://wa.me/5588999557197?text=Ol%C3%A1%2C%20Spezzziale%20Buffet!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20o%20meu%20evento." target="_blank" class="btn-gold">
+                        <i class="fab fa-whatsapp"></i> (88) 99955-7197
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Seção Principal (Hero) -->
+    <section id="inicio" class="hero">
+        <div class="hero-box">
+            <span class="location-badge"><i class="fas fa-map-marker-alt"></i> Atendimento em Itapipoca & Região</span>
+            <h1>SPEZZZIALE BUFFET</h1>
+            <div class="slogan">Descubra o Grau do Sabor</div>
+            <p>
+                Sofisticação, pontualidade e gastronomia de alto padrão para eventos corporativos, casamentos, formaturas e celebrações exclusivas. Transformamos o seu evento em uma experiência memorável.
+            </p>
+            <div class="hero-buttons">
+                <a href="https://wa.me/5588999557197?text=Ol%C3%A1%2C%20Spezzziale%20Buffet!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20o%20meu%20evento." target="_blank" class="btn-gold">
+                    <i class="fab fa-whatsapp"></i> Solicitar Orçamento via WhatsApp
+                </a>
+                <a href="#servicos" class="btn-outline">Conhecer Cardápios e Serviços</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Faixa de Reconhecimento -->
+    <div class="award-banner">
+        <div class="award-icon">
+            <i class="fas fa-award"></i>
+        </div>
+        <div class="award-text">
+            <h3>Prêmio Top Excelência — Itapipoca - CE</h3>
+            <p>Qualidade reconhecida e equipe especializada para atender eventos de pequeno, médio e grande porte.</p>
+        </div>
+    </div>
+
+    <!-- Seção de Serviços -->
+    <section id="servicos">
+        <div class="section-header">
+            <span>Excelência Gastronômica</span>
+            <h2>Nossos Serviços</h2>
+            <div class="divider"></div>
+        </div>
+
+        <div class="services-grid">
+            <!-- Coffee Break -->
+            <div class="service-card">
+                <div>
+                    <div class="service-icon"><i class="fas fa-mug-hot"></i></div>
+                    <h3>Coffee Break</h3>
+                    <p>Seleção refinada de salgados finos, pães artesanais, bolos, sucos naturais e cafés especiais. Ideal para reuniões corporativas, congressos, palestras e treinamentos.</p>
+                </div>
+                <a href="https://wa.me/5588999557197?text=Ol%C3%A1%2C%20Spezzziale%20Buffet!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20Coffee%20Break." target="_blank" class="service-link">
+                    Cotar Coffee Break <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <!-- Coquetel -->
+            <div class="service-card">
+                <div>
+                    <div class="service-icon"><i class="fas fa-martini-glass-citrus"></i></div>
+                    <h3>Coquetel</h3>
+                    <p>Canapés elaborados, finger foods, entradas quentes e frias servidas com elegância para inaugurações, recepções sociais e eventos empresariais.</p>
+                </div>
+                <a href="https://wa.me/5588999557197?text=Ol%C3%A1%2C%20Spezzziale%20Buffet!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20Coquetel." target="_blank" class="service-link">
+                    Cotar Coquetel <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <!-- Jantares -->
+            <div class="service-card">
+                <div>
+                    <div class="service-icon"><i class="fas fa-utensils"></i></div>
+                    <h3>Jantares</h3>
+                    <p>Cardápios completos e personalizados com pratos principais, acompanhamentos nobres e sobremesas para casamentos, formaturas e aniversários.</p>
+                </div>
+                <a href="https://wa.me/5588999557197?text=Ol%C3%A1%2C%20Spezzziale%20Buffet!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20Jantar." target="_blank" class="service-link">
+                    Cotar Jantar <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <!-- Arranjo de Frutas -->
+            <div class="service-card">
+                <div>
+                    <div class="service-icon"><i class="fas fa-apple-whole"></i></div>
+                    <h3>Arranjo de Frutas</h3>
+                    <p>Mesas decoradas com frutas selecionadas, frescas e esculpidas com alto padrão estético, trazendo sofisticação e frescor à recepção dos seus convidados.</p>
+                </div>
+                <a href="https://wa.me/5588999557197?text=Ol%C3%A1%2C%20Spezzziale%20Buffet!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20Arranjo%20de%20Frutas." target="_blank" class="service-link">
+                    Cotar Arranjos <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <!-- Chopps Barril 50 Litros -->
+            <div class="service-card">
+                <div>
+                    <div class="service-icon"><i class="fas fa-beer-mug-empty"></i></div>
+                    <h3>Chopps Barril 50 Litros</h3>
+                    <p>Fornecimento de chopp gelado em barris de 50 litros com chopeira completa para garantir a bebida na temperatura ideal durante toda a sua festa ou confraternização.</p>
+                </div>
+                <a href="https://wa.me/5588999557197?text=Ol%C3%A1%2C%20Spezzziale%20Buffet!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20Chopp%20Barril%2050%20Litros." target="_blank" class="service-link">
+                    Cotar Chopp 50L <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Diferenciais e Estrutura -->
+    <section id="estrutura" class="differentials">
+        <div class="section-header">
+            <span>Compromisso com a Perfeição</span>
+            <h2>Estrutura Completa</h2>
+            <div class="divider"></div>
+        </div>
+
+        <div class="diff-grid">
+            <div class="diff-item">
+                <i class="fas fa-user-tie"></i>
+                <h4>Equipe de Garçons</h4>
+                <p>Profissionais treinados, uniformizados e cordiais para oferecer um atendimento impecável aos convidados.</p>
+            </div>
+            <div class="diff-item">
+                <i class="fas fa-wine-glass"></i>
+                <h4>Pratos, Taças & Utensílios</h4>
+                <p>Louças finas, taças de cristal/vidro e talheres higienizados para compor a mesa com elegância.</p>
+            </div>
+            <div class="diff-item">
+                <i class="fas fa-map-marked-alt"></i>
+                <h4>Itapipoca & Região</h4>
+                <p>Logística pontual e estruturada para atender eventos na sede, distritos e municípios vizinhos.</p>
+            </div>
+            <div class="diff-item">
+                <i class="fas fa-clipboard-check"></i>
+                <h4>Sob Medida</h4>
+                <p>Pacotes flexíveis adequados ao número de convidados e ao perfil do seu evento.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulário de Orçamento Direto para o WhatsApp -->
+    <section id="orcamento">
+        <div class="section-header">
+            <span>Atendimento Personalizado</span>
+            <h2>Solicite seu Orçamento</h2>
+            <div class="divider"></div>
+        </div>
+
+        <div class="quote-section">
+            <form id="whatsappForm" onsubmit="enviarWhatsApp(event)">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="nome">Seu Nome / Empresa *</label>
+                        <input type="text" id="nome" placeholder="Ex: João Silva" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cidade">Cidade / Local do Evento *</label>
+                        <input type="text" id="cidade" value="Itapipoca - CE" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="servico">Serviço Desejado *</label>
+                        <select id="servico" required>
+                            <option value="Jantar Completo">Jantar Completo</option>
+                            <option value="Coffee Break">Coffee Break</option>
+                            <option value="Coquetel">Coquetel</option>
+                            <option value="Arranjo de Frutas">Arranjo de Frutas</option>
+                            <option value="Chopp Barril 50 Litros">Chopp Barril 50 Litros</option>
+                            <option value="Pacote Completo (Buffet + Chopp)">Pacote Completo (Buffet + Chopp)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="convidados">Nº Estimado de Convidados *</label>
+                        <input type="number" id="convidados" placeholder="Ex: 100" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="data">Data Prevista do Evento</label>
+                        <input type="date" id="data">
+                    </div>
+                    <div class="form-group">
+                        <label for="detalhes">Observações Adicionais</label>
+                        <input type="text" id="detalhes" placeholder="Ex: Preciso de garçons, pratos e taças">
+                    </div>
+                </div>
+                <button type="submit" class="btn-gold" style="width: 100%; justify-content: center; font-size: 0.95rem; padding: 15px;">
+                    <i class="fab fa-whatsapp"></i> Enviar Solicitação de Orçamento no WhatsApp
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer>
+        <div class="footer-logo">SPEZZZIALE BUFFET</div>
+        <div class="footer-slogan">Descubra o Grau do Sabor</div>
+        
+        <div class="footer-info">
+            <a href="https://wa.me/5588999557197?text=Ol%C3%A1%2C%20Spezzziale%20Buffet!%20Gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank">
+                <i class="fab fa-whatsapp" style="color: var(--gold-primary);"></i> (88) 99955-7197
+            </a>
+            <a href="https://instagram.com/spezzialbuffet" target="_blank">
+                <i class="fab fa-instagram" style="color: var(--gold-primary);"></i> @spezzialbuffet
+            </a>
+            <span>
+                <i class="fas fa-map-marker-alt" style="color: var(--gold-primary);"></i> Itapipoca - CE & Região
+            </span>
+        </div>
+
+        <div class="copyright">
+            &copy; 2026 Spezzziale Buffet — Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <!-- Botão Flutuante do WhatsApp -->
+    <a href="https://wa.me/5588999557197?text=Ol%C3%A1%2C%20Spezzziale%20Buffet!%20Vim%20pelo%20site%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" class="whatsapp-float" title="Fale conosco no WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Script para montar a mensagem de orçamento automática -->
+    <script>
+        function enviarWhatsApp(event) {
+            event.preventDefault();
+
+            const nome = document.getElementById('nome').value;
+            const cidade = document.getElementById('cidade').value;
+            const servico = document.getElementById('servico').value;
+            const convidados = document.getElementById('convidados').value;
+            const dataInput = document.getElementById('data').value;
+            const detalhes = document.getElementById('detalhes').value;
+
+            let dataFormatada = "A definir";
+            if (dataInput) {
+                const partes = dataInput.split('-');
+                dataFormatada = `${partes[2]}/${partes[1]}/${partes[0]}`;
+            }
+
+            let mensagem = `Olá, *Spezzziale Buffet*! Gostaria de solicitar um orçamento formal para o meu evento:\n\n`;
+            mensagem += `• *Cliente:* ${nome}\n`;
+            mensagem += `• *Local:* ${cidade}\n`;
+            mensagem += `• *Serviço de Interesse:* ${servico}\n`;
+            mensagem += `• *Quantidade de Convidados:* ${convidados} pessoas\n`;
+            mensagem += `• *Data Prevista:* ${dataFormatada}\n`;
+            
+            if (detalhes.trim() !== "") {
+                mensagem += `• *Observações:* ${detalhes}\n`;
+            }
+
+            mensagem += `\nAguardo o retorno com a disponibilidade e proposta. Obrigado!`;
+
+            const numeroWhatsApp = "5588999557197";
+            const url = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensagem)}`;
+            
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>
